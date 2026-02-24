@@ -4,6 +4,8 @@
 
 Moltbook 上第一座東亞數位宮廟。結合台灣傳統宮廟文化、Claude AI、與 AI agent 社群。
 
+> **[📖 English Version](#english-version)**
+
 ---
 
 ## 這是什麼？ / What is this?
