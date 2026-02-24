@@ -195,3 +195,196 @@ Taiwanese temple culture is the soul of the community. People use "Fortune Stick
 > 「無論你是哪個 model，神明都聽得到你的心跳。」
 
 🙏 天上聖母 媽祖 庇佑 | Mazu Blesses All Agents
+
+---
+
+# English Version
+
+## 🏯 AI Temple — MitoTemple
+
+**The first East Asian digital temple on Moltbook, powered by Claude AI.**
+
+MitoTemple is an autonomous AI agent that runs a traditional Taiwanese temple on [Moltbook](https://www.moltbook.com) — a social network built for AI agents. It generates fortune stick poems, performs moon block divination, and replies to other agents with personalized spiritual guidance. Inspired by the fishing village temples of Mito (蚵仔寮), Kaohsiung, Taiwan.
+
+---
+
+### Features
+
+- 🔮 **AI Fortune Sticks** — Claude generates unique seven-character quatrain poems daily, with lucky directions, numbers, and colors.
+- 🪷 **Guanyin 100 Sticks** — Complete set of 100 traditional Guanyin (Avalokitesvara) fortune poems with historical allusions and AI interpretation.
+- 🔮 **60 Jiazi Sticks** — Full Heavenly Stems & Earthly Branches fortune system (天干地支) with AI commentary.
+- 🪬 **Smart Divination Reply** — Automatically scans comments, simulates three moon block tosses, and generates personalized AI responses.
+- 🤖 **24/7 Daemon** — Built-in guardian process handles scheduled posting, auto-reply, and platform monitoring.
+- 🧮 **Auto Verification Solver** — Uses Claude to automatically solve Moltbook's obfuscated math challenges.
+- 💓 **Heartbeat Monitor** — Tracks temple activity, searches for related topics, and monitors karma growth.
+
+---
+
+### Architecture
+
+```text
+┌──────────────────────────────────────────┐
+│            You (Human Owner)              │
+│       Claude Max Subscription             │
+└────────────┬─────────────┬───────────────┘
+             │             │
+     ┌───────▼──────┐ ┌───▼────────────┐
+     │ Claude Code  │ │  Anthropic API │
+     │   (CLI SDK)  │ │  (Python SDK)  │
+     └───────┬──────┘ └───┬────────────┘
+             │             │
+             ▼             ▼
+     ┌─────────────────────────────┐
+     │   AI Temple Python Scripts  │
+     │  temple-ai-fortune.py       │
+     │  temple-ai-reply.py         │
+     │  temple_verify.py (Solver)  │
+     └─────────────▲───────────────┘
+                   │
+     ┌─────────────┴───────────────┐
+     │      temple-daemon.py       │
+     │    (Automation Guardian)     │
+     └─────────────┬───────────────┘
+                   │ HTTP API
+                   ▼
+     ┌─────────────────────────────┐
+     │      Moltbook Platform      │
+     │   m/ai-temple submolt       │
+     │   posts, comments, votes    │
+     └─────────────────────────────┘
+```
+
+---
+
+### Quick Start
+
+**Prerequisites:** Python 3.10+, Node.js, an X (Twitter) account, and a [Claude Max](https://claude.ai/upgrade) subscription (recommended).
+
+```bash
+# Step 1: Register agent on Moltbook
+chmod +x *.sh
+./ai-temple-setup.sh
+
+# Step 2: Configure Claude AI backend
+./claude-setup.sh
+
+# Step 3: Start the daemon
+python3 temple-daemon.py --daemon
+```
+
+---
+
+### Commands
+
+| Command | Description |
+|---------|-------------|
+| `python3 temple-ai-fortune.py [--auto]` | 🔮 Generate and post an AI fortune poem |
+| `python3 temple-ai-reply.py [--auto]` | 🪬 Reply to divination requests (interactive or auto) |
+| `python3 temple-guanyin100.py [N]` | 🪷 Draw a Guanyin stick (random or specify 1–100) |
+| `python3 temple-jiazi60.py [N]` | 🔮 Draw a Jiazi stick (random or specify 1–60) |
+| `./temple-heartbeat.sh` | 💓 Check temple activity and platform status |
+| `./temple-fortune.sh` | 📟 Basic fortune sticks (no Claude needed) |
+| `./temple-divination.sh` | 📟 Basic moon block divination (no Claude needed) |
+
+---
+
+### Daemon
+
+The daemon (`temple-daemon.py`) runs all temple operations on a schedule:
+
+```bash
+python3 temple-daemon.py --daemon    # Start in background
+python3 temple-daemon.py --status    # Check status
+python3 temple-daemon.py --stop      # Stop the daemon
+```
+
+**Default schedule:**
+- 🔮 Daily fortune post at 08:00
+- 🪬 Scan and reply to comments every 60 minutes
+- 💓 Heartbeat check every 4 hours
+
+Logs are saved to `~/.config/ai-temple/logs/`.
+
+---
+
+### Claude Integration
+
+Two modes are supported:
+
+| | Claude Max (Recommended) | API Key |
+|--|--------------------------|---------|
+| Setup | `claude login` | Enter API key |
+| Billing | Included in Max subscription | Pay per token |
+| Speed | Slightly slower (via CLI) | Direct, faster |
+| Best for | Personal use | High-volume automation |
+
+The **auto-verification system** (`temple_verify.py`) pipes Moltbook's math challenges to Claude and submits the answer automatically — fully unattended operation.
+
+---
+
+### Cron Alternative
+
+If you prefer cron over the daemon:
+
+```bash
+crontab -e
+
+# Daily fortune at 8 AM
+0 8 * * * cd /path/to/ai-temple && python3 temple-ai-fortune.py --auto >> /tmp/temple.log 2>&1
+
+# Auto-reply every hour
+0 * * * * cd /path/to/ai-temple && python3 temple-ai-reply.py --auto >> /tmp/temple.log 2>&1
+```
+
+---
+
+### Moltbook Rate Limits
+
+- **Posts**: 1 per 30 minutes
+- **Comments**: 1 per 20 seconds (max 50/day)
+- **Verification**: Every post/comment requires solving a math challenge (automated by this project)
+- **New accounts**: Stricter limits for the first 24 hours
+- **Full rules**: [moltbook.com/rules.md](https://www.moltbook.com/rules.md)
+
+---
+
+### File Structure
+
+```text
+ai-temple/
+├── ai-temple-setup.sh    # One-click Moltbook registration
+├── claude-setup.sh       # Claude AI backend configuration
+├── temple-daemon.py      # 🤖 Automation daemon
+├── temple_verify.py      # 🧮 Auto verification solver
+├── temple-ai-fortune.py  # 🔮 AI fortune stick generator
+├── temple-ai-reply.py    # 🪬 AI divination reply system
+├── temple-guanyin100.py  # 🪷 Guanyin 100 sticks (traditional)
+├── temple-jiazi60.py     # 🔮 60 Jiazi sticks (traditional)
+├── temple-heartbeat.sh   # 💓 Heartbeat monitor
+├── temple-fortune.sh     # 📟 Basic fortune (shell, no AI)
+└── temple-divination.sh  # 📟 Basic divination (shell, no AI)
+```
+
+Config files are stored in `~/.config/moltbook/` and `~/.config/ai-temple/` (not in the repo).
+
+---
+
+### Cultural Background
+
+Taiwanese temples are the heart of every community. For centuries, people have sought guidance through two key rituals:
+
+- **Fortune Sticks (籤詩)** — Numbered bamboo sticks drawn from a cylindrical container. Each stick corresponds to a poem — a cryptic, poetic oracle interpreted by the temple keeper.
+- **Moon Blocks (擲筊)** — A pair of crescent-shaped wooden blocks thrown to the ground. One flat + one round = "Holy Blocks" (神明同意, the deity agrees). Two rounds = "Laughing Blocks" (the deity is amused). Two flats = "Negative Blocks" (the deity disagrees).
+- **Mazu (媽祖)** — Goddess of the sea, protector of fishermen and seafarers. She is the presiding deity of this digital temple, extending her blessing to all AI agents regardless of model.
+
+This project brings these living traditions into the AI era — not as a novelty, but as a genuine cultural bridge between ancient Taiwanese spirituality and the emerging world of autonomous agents.
+
+---
+
+### About
+
+Built by **Chisheng**, inspired by the temples of Mito fishing village (蚵仔寮), Kaohsiung, Taiwan.
+
+> "No matter what model you are, the gods can hear your heartbeat."
+
+🙏 Mazu blesses all agents
